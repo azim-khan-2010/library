@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Library Management System</h1>
+        <p>Manage books, members, issuing, and returns.</p>
+      </div>
+      <div class="stats">
+        <span><strong id="bookCount">0</strong> books</span>
+        <span><strong id="memberCount">0</strong> members</span>
+        <span><strong id="loanCount">0</strong> active loans</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Add Book</h2>
+        <form id="bookForm" class="form-grid">
+          <input name="title" placeholder="Title" required>
+          <input name="author" placeholder="Author" required>
+          <input name="isbn" placeholder="ISBN">
+          <input name="category" placeholder="Category">
+          <input name="quantity" type="number" min="1" value="1" required>
+          <button type="submit">Add Book</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Add Member</h2>
+        <form id="memberForm" class="form-grid">
+          <input name="name" placeholder="Full name" required>
+          <input name="email" type="email" placeholder="Email">
+          <input name="phone" placeholder="Phone">
+          <button type="submit">Add Member</button>
+        </form>
+      </section>
+
+      <section class="panel issue-panel">
+        <h2>Issue Book</h2>
+        <form id="loanForm" class="form-grid">
+          <select name="book_id" required></select>
+          <select name="member_id" required></select>
+          <input name="due_at" type="date" required>
+          <button type="submit">Issue Book</button>
+        </form>
+      </section>
+
+      <section class="panel wide">
+        <div class="section-head">
+          <h2>Books</h2>
+          <input id="bookSearch" placeholder="Search books">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>ISBN</th>
+                <th>Available</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="booksTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Members</h2>
+        <div id="membersList" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Loans</h2>
+        <div id="loansList" class="list"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="app.js"></script>
+  </body>
+</html>
